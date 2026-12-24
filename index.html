@@ -61,7 +61,7 @@ input{background:var(--w);color:var(--ink);width:100%;font-size:18px;-webkit-use
 <g transform="translate(176 44)"><path d="M14 96h12v12H14z" fill="#8a4f2a"/><path d="M20 0L-4 42h10L-14 72H-4L-22 98H62L44 72h10L34 42h10z" fill="#1d8a5e"/><path d="M20 0L44 42H34L54 72H44L62 98H20z" fill="#15704b"/><path d="M20-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#ffd15c"/><g fill="#e2414b"><circle cx="12" cy="48" r="5"/><circle cx="36" cy="84" r="5"/></g><g fill="#ffd15c"><circle cx="30" cy="58" r="4"/><circle cx="4" cy="86" r="4"/></g></g>
 <svg x="82" y="66" width="82" height="92" viewBox="0 0 100 112" id="s1"></svg><svg x="246" y="68" width="78" height="88" viewBox="0 0 100 112" id="s2"></svg><svg x="6" y="98" width="60" height="66" viewBox="0 0 100 112" id="s3"></svg>
 </svg>
-<h1>크리스마스 대항전</h1>
+<h1>크리스마스 대항전 <small data-ver="s" style="font-size:14px;font-weight:600;opacity:.8"></small></h1>
 <p id="how"></p>
 <div id="vStart" class="box"><button id="resume" hidden></button><button class="go" id="make">방 만들기</button>
 <div id="joinBox" class="row"><input id="room" inputmode="numeric" maxlength="4" placeholder="방 번호 4자리" aria-label="방 번호"><button id="join">입장하기</button></div></div>
@@ -638,4 +638,15 @@ let awake=null;const stay=async()=>{if(!joined||document.hidden||awake&&!awake.r
 document.addEventListener('pointerdown',stay);document.addEventListener('visibilitychange',stay);
 setInterval(tick,50);
 }
-</script></body></html>
+</script><script>
+/* 버전 표시: 번호는 version.json 에서만 고친다. data-ver="s" 는 번호만 */
+(function(){
+  function get(u){ return fetch(u,{cache:'no-store'}).then(function(r){ return r.ok ? r.text() : ''; }).catch(function(){ return ''; }); }
+  var els=document.querySelectorAll('[data-ver]');
+  get('version.json').then(function(t){
+    var v; try{ v=JSON.parse(t); }catch(e){ return; }
+    els.forEach(function(e){ e.textContent = e.getAttribute('data-ver')==='s' ? v.version : v.version+' \u00b7 '+v.released; });
+  });
+})();
+</script>
+</body></html>
